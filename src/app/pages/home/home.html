@@ -1,0 +1,128 @@
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      
+      <div class="hero-text">
+        <h1>
+          Une location 100% digitale, des points de retrait pratiques, partout au Maroc.<br />
+          <span>Nouveautés et offres exclusives</span>
+        </h1>
+
+        <p>
+          Nous vous proposons une large gamme de véhicules modernes,
+          bien entretenus et adaptés à tous vos besoins.
+        </p>
+
+        <div class="hero-buttons">
+          <!-- Button 1: Goes to catalogue page -->
+          <button class="btn primary" onclick="window.location.href='/catalogue'">Nos Véhicules</button>
+          <!-- Button 2: Scrolls to footer -->
+          <button class="btn secondary" onclick="document.getElementById('footer').scrollIntoView({behavior: 'smooth'})">Appelez-nous !</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <h3>Find your next ride</h3>
+
+        <div class="search-row">
+          <input type="text" placeholder="Ville de retrait" />
+
+          <input type="date" />
+          <input type="date" />
+
+          <button class="search-btn" onclick="window.location.href='/catalogue'"> Rechercher</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cars">
+  <h2 class="cars-title">Nos Voitures Disponibles</h2>
+
+  <div class="cars-grid">
+
+    <div class="car-card">
+      <img src="/images/dacia-logan.png" alt="Dacia Logan">
+      <h3>Dacia Logan</h3>
+      <p class="car-desc">250 DH/j</p>
+      <button class="reserve-btn" onclick="window.location.href='/car-details/6'">
+        Réserver maintenant →
+      </button>
+    </div>
+
+    <div class="car-card">
+      <img src="/images/peugeot-208.jpg" alt="Peugeot 208">
+      <h3>Peugeot 208</h3>
+      <p class="car-desc">300 DH/j</p>
+      <button class="reserve-btn" onclick="window.location.href='/car-details/7'">
+        Réserver maintenant →
+      </button>
+    </div>
+
+    <div class="car-card">
+      <img src="/images/clio5.jpg" alt="Renault Clio Authentic+ - Diesel">
+      <h3>Renault Clio Authentic+ - Diesel</h3>
+      <p class="car-desc">400 DH/j</p>
+      <button class="reserve-btn" onclick="window.location.href='/car-details/8'">
+        Réserver maintenant →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SECTION CONTACT -->
+<section class="contact-section" >
+
+  <div class="get-container">
+    <h1>Get in Touch</h1>
+    <p>Vous avez des questions ? On est là pour vous aidez.</p>
+  </div>
+  <div class="contact-container">
+
+    <!-- FORMULAIRE -->
+    <div class="contact-left">
+      <h2>Contactez-nous</h2>
+
+      <form (submit)="onSubmit($event)">
+
+        <input type="text" name="nom" placeholder="Nom complet" required>
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="tel" name="telephone" placeholder="Téléphone">
+
+        <select name="sujet" required>
+          <option value="">Choisir un sujet</option>
+          <option value="reservation">Réservation</option>
+          <option value="disponibilite">Disponibilité</option>
+          <option value="reclamation">Réclamation</option>
+          <option value="autre">Autre</option>
+        </select>
+
+        <textarea name="message" placeholder="Votre message" rows="4" required></textarea>
+
+        <label class="checkbox">
+          <input type="checkbox" required>
+          J’accepte les conditions générales
+        </label>
+
+        <button type="submit">Envoyer</button>
+
+      </form>
+    </div>
+
+    <!-- CONTACT DIRECT -->
+    <div class="contact-right">
+      <h3>Contact direct</h3>
+      <p>📧 contact@nckrent.ma</p>
+      <p>📞 +212 6 00 00 00 00</p>
+      <p>Nous répondons sous 24h.</p>
+    </div>
+
+  </div>
+</section>

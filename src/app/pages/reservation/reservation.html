@@ -1,0 +1,232 @@
+<div class="reservation-hero">
+  <div class="reservation-overlay">
+    <div class="reservation-container">
+      <div class="page-header">
+        <h1>Réservez votre véhicule</h1>
+        <p>Remplissez le formulaire ci-dessous pour réserver votre véhicule.</p>
+      </div>
+      
+      <form class="reservation-form" (ngSubmit)="submitReservation()" #reservationForm="ngForm">
+        
+        @if(car){
+        <!-- 1. RÉCAPITULATIF VOITURE -->
+        <div class="car-summary-container">
+          <div class="vehicle-image">
+            <img [src]="car.imageUrls[1] || car.imageUrls[0]" 
+                 [alt]="car.brand + ' ' + car.model" 
+                 class="car-image">
+          </div>
+          
+          <div class="vehicle-info">
+            <div class="car-name">
+              <h2>{{car.brand}} {{car.model}} <span class="badge">{{car.year}}</span></h2>
+            </div>
+            
+            <div class="car-specs">
+              <div class="spec">
+                <span class="spec-label">Carburant</span>
+                <span class="spec-value">{{car.fuelType}}</span>
+              </div>
+              <div class="spec">
+                <span class="spec-label">Places</span>
+                <span class="spec-value">{{car.seats}}</span>
+              </div>
+              <div class="spec">
+                <span class="spec-label">Couleur</span>
+                <span class="spec-value">{{car.color}}</span>
+              </div>
+            </div>
+            
+            <div class="car-price">
+              <span class="price">{{car.dailyPrice}}DH</span>
+              <span class="per-day">/ jour</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 2. CHOIX DES DATES -->
+        <div class="dates-section">
+          <h3>📅 Dates de location</h3>
+          
+          <div class="date-inputs">
+            <div class="date-field">
+              <label>Date de départ</label>
+              <input type="date" 
+                     name="startDate" 
+                     [(ngModel)]="startDate"
+                     (change)="calculateTotal()"
+                     required>
+            </div>
+            
+            <div class="date-field">
+              <label>Date de retour</label>
+              <input type="date" 
+                     name="endDate" 
+                     [(ngModel)]="endDate"
+                     (change)="calculateTotal()"
+                     required>
+            </div>
+          </div>
+          
+          <div class="duration-display">
+            <span>Durée totale :</span>
+            <strong class="days-count">{{ totalDays }} jours</strong>
+          </div>
+        </div>
+        
+        <!-- 3. OPTIONS DE GARANTIE -->
+        <div class="guarantee-section">
+          <h3> Options </h3>
+          
+          <div class="guarantee-options">
+            
+            <div class="guarantee-option">
+              <label class="checkbox-label">
+                <input type="checkbox" 
+                       name="babySeat" 
+                       [(ngModel)]="options.babySeat"
+                       (change)="calculateTotal()">
+                <span class="checkmark"></span>
+                <div class="option-content">
+                  <strong>Siège bébé (+30 DH)</strong>
+                  <small>Installation incluse</small>
+                </div>
+              </label>
+            </div>
+            
+            <div class="guarantee-option">
+              <label class="checkbox-label">
+                <input type="checkbox" 
+                       name="additionalDriver" 
+                       [(ngModel)]="options.additionalDriver"
+                       (change)="calculateTotal()">
+                <span class="checkmark"></span>
+                <div class="option-content">
+                  <strong>Conducteur supplémentaire (+50 DH)</strong>
+                  <small>Jusqu'à 2 conducteurs autorisés</small>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 4. INFORMATIONS CLIENT -->
+        <div class="customer-section">
+          <h3>👤 Informations personnelles</h3>
+          
+          <div class="customer-form">
+            <div class="form-group">
+              <label>Nom complet *</label>
+              <input type="text" 
+                     name="customerName" 
+                     [(ngModel)]="customer.name" 
+                     placeholder="Votre nom complet"
+                     required>
+            </div>
+            
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" 
+                     name="customerEmail" 
+                     [(ngModel)]="customer.email" 
+                     placeholder="votre@email.com"
+                     required>
+            </div>
+            
+            <div class="form-group">
+              <label>Téléphone *</label>
+              <input type="tel" 
+                     name="customerPhone" 
+                     [(ngModel)]="customer.phone" 
+                     placeholder="06 00 00 00 00"
+                     required>
+            </div>
+            
+            <div class="form-group">
+              <label>CNE / Passeport *</label>
+              <input type="text" 
+                     name="customerId" 
+                     [(ngModel)]="customer.idNumber" 
+                     placeholder="Numéro CNE ou passeport"
+                     required>
+            </div>
+            
+            <div class="form-group full-width">
+              <label>Adresse complète *</label>
+              <textarea name="customerAddress" 
+                        [(ngModel)]="customer.address" 
+                        placeholder="Votre adresse complète" 
+                        rows="2"
+                        required></textarea>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 5. RÉCAPITULATIF DÉTAILLÉ -->
+        <div class="summary-section">
+          <h3>💰 Récapitulatif détaillé</h3>
+          
+          <div class="price-breakdown">
+            
+            <div class="price-line">
+              <span>Location véhicule</span>
+              <span class="price-amount">
+                {{ car.dailyPrice }}DH × {{ totalDays }} jours
+              </span>
+              <span class="price-total">
+                {{ car.dailyPrice * totalDays }}DH
+              </span>
+            </div>
+            
+            @if (options.fullInsurance) {
+            <div class="price-line">
+              <span>Assurance tous risques</span>
+              <span class="price-amount">
+                150DH × {{ totalDays }} jours
+              </span>
+              <span class="price-total">
+                {{ 150 * totalDays }}DH
+              </span>
+            </div>
+            }
+            
+            @if (options.babySeat) {
+            <div class="price-line">
+              <span>Siège bébé</span>
+              <span class="price-amount">Frais unique</span>
+              <span class="price-total">30DH</span>
+            </div>
+            }
+            
+            @if (options.additionalDriver) {
+            <div class="price-line">
+              <span>Conducteur supplémentaire</span>
+              <span class="price-amount">Frais unique</span>
+              <span class="price-total">50DH</span>
+            </div>
+            }
+            
+            <div class="price-separator"></div>
+            
+            <div class="price-total-line">
+              <span>TOTAL</span>
+              <strong class="total-amount">{{ totalPrice }}DH</strong>
+            </div>
+            
+          </div>
+          
+          <div class="price-note">
+            ⓘ Prix final inclut toutes les options sélectionnées
+          </div>
+        </div>
+        
+        <!-- 6. BOUTONS -->
+        <div class="form-buttons">
+          <a href="/" class="cancel-btn">← Annuler</a>
+          <button type="submit" class="submit-btn">✅ Confirmer la réservation</button>
+        </div>
+        }
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="catalogue-hero">
+  <div class="catalogue-overlay">
+    <div class="catalogue-content">
+      <h2 class="catalogue-title">Louez la voiture de vos rêves</h2>
+      
+      @if (cars.length === 0) {
+        <div>
+          <p>Chargement...</p>
+        </div>
+      }
+      
+      <div class="cars-grid">
+        @for (car of cars; track car.id) {
+          <div class="car-card">
+            <!-- IMAGE -->
+            @if (car.imageUrls && car.imageUrls.length > 0) {
+              <img [src]="car.imageUrls[0]" 
+                   [alt]="car.brand + ' ' + car.model">
+            } @else {
+              <div class="no-image">🚗 Pas d'image</div>
+            }
+            
+            <!-- NAME -->
+            <h3>{{ car.brand }} {{ car.model }}</h3>
+            
+            <!-- PRICE -->
+            <div class="car-price">
+              <strong>{{ car.dailyPrice }} DH</strong> / jour
+            </div>
+            
+            <!-- BUTTONS -->
+            <div class="car-buttons">
+              <button class="details-btn" routerLink="/car-details/{{car.id}}">
+                Voir détails
+              </button>
+              <button class="reserve-btn" routerLink="/reservation/{{car.id}}">
+                Réserver
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div>
+            <p>Aucune voiture disponible.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

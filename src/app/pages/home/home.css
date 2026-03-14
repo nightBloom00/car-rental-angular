@@ -1,0 +1,367 @@
+.hero {
+  height: 420px;
+  max-width: 1300px;
+  margin: 2rem auto;
+  border-radius: 40px;
+  background-image: url('/images/car.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden; /* IMPORTANT pour les coins arrondis */
+  position: relative;
+  margin-top: -10px;
+}
+
+
+
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  height: 100%;
+  border-radius: 40px;
+  padding: 3rem;
+  
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 2.5rem;
+}
+
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  color: white;
+}
+
+.hero-text {
+  max-width: 55%;
+}
+
+.hero-text h1 {
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.hero-text span {
+  color: #ff3b30;
+}
+
+.hero-text p {
+  margin: 15px 0 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 10px;
+}
+section {
+  margin-bottom: 0;
+  padding-bottom: 50px;
+}
+
+
+.hero-form {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  color: black;
+}
+
+.hero-form h3 {
+  margin-bottom: 10px;
+}
+
+.hero-form input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #ff3b30;
+  color: white;
+}
+
+.btn.secondary {
+  background: white;
+  color: black;
+}
+/* FORMULAIRE BLANC */
+.search-box {
+  width: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 10px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+  color: white;
+  margin-left: 20px;
+}
+
+
+.search-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-row input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.search-btn {
+  padding: 12px 20px;
+  border-radius: 30px;
+  background: #ff3b30;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+/* ANIMATION TEXTE HERO */
+.hero-text h1 {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.hero-text span {
+  display: inline-block;
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.hero-text p {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+  animation-delay: 0.6s;
+}
+
+.hero-buttons {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+  animation-delay: 0.9s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cars {
+  padding: 80px 40px;
+  text-align: center;
+  margin-bottom: 0px;
+}
+
+.cars h2 {
+  font-size: 36px;
+  margin-bottom: 50px;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.car-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.car-card img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.car-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.car-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.car-price {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.car-price strong {
+  color: #ff3b30;
+  font-size: 28px;
+}
+
+.reserve-btn {
+  width: 100%;
+  background: #ff3b30;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* CARD ACTIVE (celle du milieu) */
+.car-card.active {
+  border: 2px solid #ff3b30;
+  transform: translateY(-10px);
+}
+
+.cars-title {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+}
+.car-card:hover {
+  border: 2px solid #ff3b30;
+  
+  transform: translateY(-6px);
+}
+/*---------------------------------------------------------------------*/
+.contact-section {
+  padding: 100px 40px;
+  margin-top: 0px;
+
+  
+}
+  
+
+
+.contact-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+  
+}
+
+/* CARTE FORMULAIRE */
+.contact-left {
+  flex: 1;
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  
+}
+
+.contact-left h2 {
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.contact-left form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-left input,
+.contact-left textarea,
+.contact-left select {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e5e5e5;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.contact-left input:focus,
+.contact-left textarea:focus {
+  border-color: #ff3b30;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,59,48,0.1);
+}
+
+/* BOUTON STYLE SITE */
+.contact-left button {
+  margin-top: 10px;
+  padding: 15px;
+  border-radius: 30px;
+  background: #ff3b30;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-left button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255,59,48,0.3);
+}
+
+/* CONTACT DROIT */
+.contact-right {
+  flex: 1;
+  padding-top: 20px;
+  margin-top: 0px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  gap: 60px;
+  padding: 60px 50px;
+}
+
+.contact-right h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.contact-right p {
+  margin-bottom: 15px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.get-container {
+  text-align: center;
+  padding: 60px 20px 40px 20px;
+  margin-bottom: 0px;
+ 
+  margin-bottom: 50px;
+}
+
+.get-container h1 {
+  font-size: 42px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #111;
+  
+}
+
+.get-container p {
+  font-size: 18px;
+  color: #666;
+}

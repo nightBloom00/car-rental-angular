@@ -1,0 +1,95 @@
+<div class="car-details-hero">
+  <div class="car-details-overlay">
+    <div class="car-details-page">
+      
+      <!-- Grid principal -->
+      <div class="car-details-grid">
+        
+        <!-- COLONNE GAUCHE - Images -->
+        <div class="images-column">
+          <div class="main-image-container">
+            @if (displayImages.length > 0) {
+              <img [src]="selectedImage || displayImages[0]" 
+                   [alt]="car?.brand + ' ' + car?.model"
+                   class="main-image">
+            } @else {
+              <div class="no-image">🚗 Pas d'image</div>
+            }
+            
+            @if (displayImages.length > 1) {
+              <button class="nav-btn prev-btn" (click)="prevImage()">‹</button>
+              <button class="nav-btn next-btn" (click)="nextImage()">›</button>
+              
+              <div class="image-counter">
+                {{currentIndex + 1}} / {{displayImages.length}}
+              </div>
+            }
+          </div>
+          
+          @if (displayImages.length > 1) {
+            <div class="thumbnails-container">
+              @for (img of displayImages; track $index; let i = $index) {
+                <div class="thumbnail" 
+                     [class.active]="currentIndex === i"
+                     (click)="selectImage(img, i)">
+                  <img [src]="img" [alt]="'Miniature ' + (i + 1)">
+                </div>
+              }
+            </div>
+          }
+        </div>
+        
+        <!-- COLONNE DROITE - Détails -->
+        <div class="details-column">
+          
+          <h1>{{car?.brand}} {{car?.model}}</h1>
+          <div class="year">{{car?.year}} • {{car?.color}}</div>
+          <div class="price">{{car?.dailyPrice}} DH / jour</div>
+          
+          <div class="availability">
+            {{car?.isAvailable ? '✅ Disponible' : '❌ Indisponible'}}
+          </div>
+          
+          <div class="specs">
+            <div class="spec">
+              <span>Carburant:</span>
+              <strong>{{car?.fuelType}}</strong>
+            </div>
+            <div class="spec">
+              <span>Places:</span>
+              <strong>{{car?.seats}} personnes</strong>
+            </div>
+            <div class="spec">
+              <span>Transmission:</span>
+              <strong>Automatique</strong>
+            </div>
+            <div class="spec">
+              <span>Climatisation:</span>
+              <strong>Oui</strong>
+            </div>
+            <div class="spec">
+              <span>GPS:</span>
+              <strong>Intégré</strong>
+            </div>
+          </div>
+          
+          <!-- Section bouton alignée -->
+          <div class="action-section">
+            <a [routerLink]="['/reservation', car?.id]" 
+               class="reserve-btn"
+               [class.disabled]="!car?.isAvailable">
+              {{car?.isAvailable ? 'Réserver maintenant' : 'Indisponible'}}
+            </a>
+            <div class="price-estimate">
+              <span>Pour 3 jours:</span>
+              <strong>{{(car?.dailyPrice || 0) * 3}} DH</strong>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+  </div>
+</div>

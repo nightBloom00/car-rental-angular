@@ -1,0 +1,194 @@
+/* Catalogue page styling - */
+.catalogue-hero {
+  height: auto;
+  min-height: 500px;
+  max-width: 1300px;
+  margin: 2rem auto;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  overflow: hidden;
+  position: relative;
+  margin-top: -10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.catalogue-overlay {
+  background: rgba(255, 255, 255, 0.95);
+  height: 100%;
+  border-radius: 40px;
+  padding: 3rem;
+}
+
+.catalogue-content {
+  color: #333;
+}
+
+.catalogue-title {
+  font-size: 36px;
+  margin-bottom: 50px;
+  text-align: center;
+  color: #1a1a2e;
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.car-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+}
+
+.car-card:hover {
+  border: 2px solid #ff3b30;
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.car-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.no-image {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e5e7eb 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: #6b7280;
+}
+
+.car-card h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.car-price {
+  font-size: 16px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.car-price strong {
+  color: #ff3b30;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.car-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  width: 100%;
+}
+
+.details-btn {
+  flex: 1;
+  background: #f3f4f6;
+  color: #374151;
+  border: none;
+  padding: 12px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.details-btn:hover {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.reserve-btn {
+  flex: 1;
+  background: #ff3b30;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.reserve-btn:hover {
+  background: #d32f2f;
+  box-shadow: 0 5px 15px rgba(255, 59, 48, 0.3);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .catalogue-hero {
+    margin: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .car-buttons {
+    flex-direction: column;
+  }
+  
+  .catalogue-hero {
+    margin: 0.5rem;
+    border-radius: 20px;
+    margin-top: -5px;
+  }
+  
+  .catalogue-overlay {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+  
+  .catalogue-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+}

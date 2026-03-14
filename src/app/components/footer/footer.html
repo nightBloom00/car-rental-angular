@@ -1,0 +1,51 @@
+<footer class="footer" id="footer">
+  <div class="footer-box">
+
+    <!-- Brand -->
+    <div class="footer-col brand">
+      <h2 class="brand-name">NCK<span>Rent</span></h2>
+      <p>
+        Voitures fiables, tarifs compétitifs et service client 7j/7.
+        Réservation simple en ligne ou par téléphone.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 +212 6 00 00 00 00</p>
+      <p>✉️ contact@nckrent.ma</p>
+      <p>📍 Maroc</p>
+    </div>
+
+    
+    <div class="footer-col">
+      <h4>Liens Rapides</h4>
+      <!-- Using routerLink for Angular navigation -->
+      <a [routerLink]="['/apropos']">À propos</a>           <!-- Goes to About page -->
+      <a [routerLink]="['/']">Nos véhicules</a>             <!-- Goes to Catalogue page -->
+      <a href="#footer">Nos services</a>                    <!-- Scrolls to footer -->
+      <a href="#footer">Blog</a>                            <!-- Scrolls to footer -->
+      <a href="#footer">Contact</a>                         <!-- Scrolls to footer -->
+    </div>
+
+    <!-- Map -->
+    <div class="footer-col">
+      <h4>Où nous trouver ?</h4>
+      <iframe
+        src="https://www.google.com/maps?q=Mohammadia&output=embed"
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 NCK Rent. Tous droits réservés.
+    <div class="socials">
+      <span>🌐</span>
+      <span>📘</span>
+      <span>📸</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,20 @@
+<header class="header">
+  <nav class="nav">
+    <div class="logo">
+      <span class="nomLocation">NCK Rent</span><br>
+      <div class="subtitle">LOCATION DE VOITURE</div>
+    </div>
+
+    <ul class="menu">
+      <!-- Using [routerLink] for consistency -->
+      <a class="menu-link" [routerLink]="['/apropos']" routerLinkActive="active">À propos</a>
+      <a class="menu-link" [routerLink]="['/catalogue']" routerLinkActive="active">Nos véhicules</a>
+      <a class="menu-link" href="#footer">Nos services</a>
+      
+      <a class="menu-link" href="#footer">Contact</a>
+    </ul>
+
+    <!-- Button can use routerLink directly -->
+    <button class="btn" [routerLink]="['/reservation', 1]">Réservation</button>
+  </nav>
+</header>
